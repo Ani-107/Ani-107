@@ -3,19 +3,29 @@
 **AI Product Manager & Forward Deployed Engineer**  
 M.S. Data Analytics student at Touro University · [LinkedIn](https://www.linkedin.com/in/mekala-anirudh-yadav-594b481a5/)
 
-I build AI tools for teams that need to make decisions from messy inputs like customer emails, insurance submissions and incident logs. I start by mapping who makes the decision, what evidence they need and when the software should ask for human review.
+I design and build AI workflows for teams handling customer emails, insurance submissions and incident logs. I start with the decision a person needs to make, then build the software and tests that help them make it safely.
 
 ## Featured project · [ReplyFlow AI](https://github.com/Ani-107/ReplyFlow-AI)
 
-**How can a small business reply faster without promising a price or appointment it can’t honor?**
+[Read the three-page case study (PDF)](https://github.com/Ani-107/ReplyFlow-AI/blob/main/docs/portfolio/ReplyFlow-AI-Case-Study.pdf) · [How I built it](https://github.com/Ani-107/ReplyFlow-AI/blob/main/docs/portfolio/README.md) · [Explore the code](https://github.com/Ani-107/ReplyFlow-AI)
 
-I built a local customer support prototype around 500 synthetic inquiries and 16 business policies. It brings the original message, policy evidence and suggested reply into one workspace. Staff can edit, approve or escalate the draft.
+**Can a coordinator reply faster without promising an appointment the business can’t honor?** I built a local prototype around 500 synthetic inquiries and 16 policies. Staff can inspect evidence, revise a draft and escalate an uncertain booking.
 
-- **Product decision.** I made approval specific to the exact draft. If the customer replies or the employee edits the text, the earlier approval no longer applies.
-- **Engineering lesson.** Testing exposed a gap where an unclear appointment date could slip through before analysis ran. I moved the check into approval and scheduling and added a regression test.
-- **Verification.** The public checkout passed 180 local tests. Eight more require private evaluation data. The demo uses simulated AI and delivery.
+**AI Product Manager** — I mapped coordinator and manager responsibilities and made approval specific to the exact draft. I proposed a pilot target of 25% faster median first replies, with no slowdown at the 90th percentile and zero unauthorized sends. A customer pilot has yet to run.
 
-[Read the three-page case study](https://github.com/Ani-107/ReplyFlow-AI/blob/main/docs/portfolio/ReplyFlow-AI-Case-Study.pdf) · [How I built it](https://github.com/Ani-107/ReplyFlow-AI/blob/main/docs/portfolio/README.md) · [View the code](https://github.com/Ani-107/ReplyFlow-AI)
+**Forward Deployed Engineer** — I connected Next.js to FastAPI and traced an approval gap to the timing of a date check. After I moved the check into approval and scheduling, all 112 affected synthetic cases blocked ordinary approval on a fresh run.
+
+### Five improvements I tested in a separate local lab
+
+| Product risk | What I built and verified |
+| --- | --- |
+| Restricted policies could reach the wrong team | [Role and tenant filtering](https://github.com/Ani-107/ReplyFlow-AI/blob/main/supabase/migrations/20261226000001_document_access.sql) returned 16 authorized citations and 16 neutral responses across 32 cases. |
+| An assistant could overwrite a reviewer’s decision | [MCP ticket proposals](https://github.com/Ani-107/ReplyFlow-AI/blob/main/services/field/actions.py) require human approval. Tests cover stale decisions and repeated requests. |
+| A migration could trigger unwanted reminders | [Side-by-side replay](https://github.com/Ani-107/ReplyFlow-AI/blob/main/services/field/migration.py) matched all 500 eligibility decisions. One injected mismatch blocked the check. |
+| Cheaper routing could change response time | [Routing and fallback](https://github.com/Ani-107/ReplyFlow-AI/blob/main/services/field/router.py) reduced modeled cost by 44% across 1,000 simulated requests. The 95th percentile stayed at 220 ms. |
+| A code change could break a safety rule | [Automated pull request checks](https://github.com/Ani-107/ReplyFlow-AI/actions/runs/51967855711) passed all 32 retrieval and 37 inquiry cases. |
+
+**Public checkout** · 256 tests passed locally, including the 69 lab cases. Eight tests require private files and were skipped. AI and delivery are simulated. Cost estimates come from the simulation.
 
 ## Other projects
 
